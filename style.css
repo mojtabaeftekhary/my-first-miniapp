@@ -1,65 +1,225 @@
-body {
-    font-family: system-ui, -apple-system, sans-serif;
-    /* استفاده از رنگ‌های تلگرام */
-    background-color: var(--tg-theme-bg-color, #f0f0f0);
-    color: var(--tg-theme-text-color, #222);
+* {
     margin: 0;
-    padding: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
+    padding: 0;
     box-sizing: border-box;
 }
 
-.container {
-    max-width: 400px;
-    text-align: center;
-    padding: 30px;
-    background-color: var(--tg-theme-secondary-bg-color, white);
-    border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: var(--tg-theme-bg-color, #1a1a1a);
+    color: var(--tg-theme-text-color, #ffffff);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    direction: ltr;
+}
+
+/* صفحات مختلف */
+.screen {
+    display: none;
     width: 100%;
+    min-height: 100vh;
+    padding: 20px;
 }
 
-h1 {
-    font-size: 24px;
-    margin-bottom: 15px;
-    color: var(--tg-theme-text-color, #222);
+.screen.active {
+    display: flex;
 }
 
-#user-name {
-    font-size: 18px;
-    padding: 10px;
-    background-color: var(--tg-theme-bg-color, #e8e8e8);
-    border-radius: 8px;
-    margin: 20px 0;
+/* صفحه اینترو */
+#intro-screen {
+    align-items: center;
+    justify-content: center;
+}
+
+.intro-content {
+    text-align: center;
+    max-width: 300px;
+}
+
+.logo {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.loader {
+    width: 50px;
+    height: 50px;
+    border: 5px solid var(--tg-theme-secondary-bg-color, #333);
+    border-top-color: var(--tg-theme-button-color, #3390ec);
+    border-radius: 50%;
+    margin: 30px auto;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* صفحه ثبت نام */
+#register-screen {
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.register-content {
+    background-color: var(--tg-theme-secondary-bg-color, #2a2a2a);
+    padding: 30px 20px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 350px;
+    margin: 20px auto;
+}
+
+.register-content h2 {
+    margin-bottom: 10px;
+    color: var(--tg-theme-text-color, #fff);
+}
+
+.register-content p {
+    color: var(--tg-theme-hint-color, #aaa);
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--tg-theme-text-color, #fff);
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--tg-theme-bg-color, #1a1a1a);
+    color: var(--tg-theme-text-color, #fff);
+    font-size: 16px;
+    border: 1px solid transparent;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--tg-theme-button-color, #3390ec);
+}
+
+/* صفحه داشبورد */
+#dashboard-screen {
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.dashboard-content {
+    width: 100%;
+    max-width: 350px;
+    margin: 20px auto;
+}
+
+.user-avatar {
+    font-size: 60px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+#display-name {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--tg-theme-text-color, #fff);
+}
+
+.info-card {
+    background-color: var(--tg-theme-secondary-bg-color, #2a2a2a);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    color: var(--tg-theme-hint-color, #aaa);
+    font-size: 14px;
+}
+
+.info-value {
+    color: var(--tg-theme-text-color, #fff);
     font-weight: 500;
 }
 
+.info-value.highlight {
+    color: var(--tg-theme-button-color, #3390ec);
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.reward-section {
+    background: linear-gradient(135deg, var(--tg-theme-button-color, #3390ec), #5c6bc0);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.reward-section h3 {
+    margin-bottom: 10px;
+    color: white;
+}
+
+.reward-section p {
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 15px;
+}
+
+.reward-amount {
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* دکمه‌ها */
 .telegram-button {
     background-color: var(--tg-theme-button-color, #3390ec);
     color: var(--tg-theme-button-text-color, white);
     border: none;
-    border-radius: 8px;
+    border-radius: 12px;
     padding: 15px 30px;
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
-    transition: opacity 0.2s;
     width: 100%;
-    max-width: 200px;
-    margin: 10px auto;
+    transition: opacity 0.2s;
 }
 
 .telegram-button:hover {
     opacity: 0.9;
 }
 
-#message {
-    margin-top: 20px;
-    padding: 10px;
-    border-radius: 8px;
-    background-color: var(--tg-theme-hint-color, #ddd);
-    min-height: 20px;
+.telegram-button.secondary {
+    background-color: transparent;
+    border: 2px solid var(--tg-theme-button-color, #3390ec);
+    color: var(--tg-theme-button-color, #3390ec);
 }
